@@ -8,156 +8,152 @@
 </head>
 <body>
   <div class="page">
-    <div class="container">
-      <section class="welcome-screen">
-        <div class="welcome-card">
-          <div class="eyebrow">Индивидуальные проекты для ИСТ</div>
-          <h1>Привет, студент!</h1>
-          <p class="lead">
-            Помогаю с проектами для ИСТ и смежных направлений: делаю сайты, боты,
-            игры и приложения под учебные и личные задачи.
-          </p>
-          <button class="button button-primary" id="start-button" type="button">Узнать про услуги</button>
-        </div>
-      </section>
+    <div class="app-shell">
 
-      <main class="main-menu" id="main-menu" aria-hidden="true">
-        <header class="hero">
-          <div class="topbar">
-            <div class="brand">
-              <div class="brand-mark">IST</div>
-              <div>Разработка для студентов</div>
-            </div>
-            <div class="mini-note">Общежитие • понятная коммуникация • нормальные сроки</div>
+      <aside class="side-panel" aria-label="Приветствие и контакты">
+        <div class="side-panel-inner">
+          <div class="brand side-brand">
+            <div class="brand-mark">IST</div>
+            <div>Разработка для студентов</div>
           </div>
 
-          <div class="hero-grid">
+          <nav class="side-nav" aria-label="Навигация по странице">
+            <a href="#services" class="side-nav-link is-active">Услуги</a>
+            <a href="#process" class="side-nav-link">Как работаю</a>
+            <a href="#why-me" class="side-nav-link">Почему я</a>
+            <a href="#contact" class="side-nav-link">Контакты</a>
+          </nav>
+
+          <div class="side-hero">
+            <div class="eyebrow">Индивидуальные проекты для ИСТ</div>
+            <h1 class="side-title">Привет, студент!</h1>
+            <p class="side-lead">
+              Помогаю с проектами: делаю сайты, боты, игры, приложения,
+              презентации и доклады под учебные и личные задачи.
+            </p>
+            <div class="mini-note side-mini">Общежитие • понятная коммуникация • нормальные сроки</div>
+          </div>
+
+          <div class="side-actions">
+            <a class="button button-primary" href="https://t.me/Ramb1li" target="_blank" rel="noopener">Написать в Telegram</a>
+            <a class="button button-secondary" href="#services">Посмотреть услуги</a>
+          </div>
+
+          <div class="side-contact">
             <div>
-              <div class="eyebrow">Сайты, боты, приложения и проекты под задачи студентов</div>
-              <h1>Помогаю собрать рабочий цифровой проект без лишней сложности</h1>
-              <p class="lead hero-lead">
-                Делаю понятные и аккуратные решения для студентов ИСТ и смежных направлений:
-                от лендингов и Telegram-ботов до небольших игр, приложений и учебных сервисов.
-                Объясняю процесс простым языком и довожу работу до сдачи.
-              </p>
-              <div class="hero-actions">
-                <a class="button button-primary" href="#tabs-section">Посмотреть услуги</a>
-                <a class="button button-secondary" href="#why-me">Почему выбирают меня</a>
-              </div>
+              <strong>Связь в ЛС</strong>
+              <span style="color:var(--accent);font-weight:700;">@Ramb1li</span>
             </div>
-
-            <aside class="hero-card" aria-label="Коротко о формате работы">
-              <span class="code-line">Учебные и личные проекты</span>
-              <h2>Без перегруза, но с нормальной логикой, адаптивом и внятной сдачей</h2>
-              <div class="hero-points">
-                <div>
-                  <strong>Для учебных и личных задач</strong>
-                  От простого лендинга до бота или демо-приложения.
-                </div>
-                <div>
-                  <strong>Понятные этапы</strong>
-                  Сначала обсуждаем задачу, потом делаем по шагам.
-                </div>
-                <div>
-                  <strong>Исходники и доступы</strong>
-                  В конце передаю файлы, инструкции и всё нужное для запуска.
-                </div>
-              </div>
-            </aside>
+            <div>
+              <strong>Формат работы</strong>
+              Обсуждаем → делаем по шагам → сдаём
+            </div>
           </div>
-        </header>
+        </div>
+      </aside>
 
-        <section id="tabs-section" class="panel-shell">
+      <main class="content-panel">
+
+        <section id="services" class="panel-shell section-block">
           <div class="section-head">
             <div>
-              <h2>Что могу сделать</h2>
+              <div class="eyebrow section-eyebrow">01 • Что могу сделать</div>
+              <h2>Мои услуги</h2>
             </div>
-            <p>Здесь собраны основные направления. Переключай вкладки: каждая из них показывает отдельный блок без перезагрузки страницы.</p>
+            <p>Основные направления: от простого лендинга до бота, приложения или презентации для защиты проекта.</p>
           </div>
 
-          <div class="tabs" role="tablist" aria-label="Основные вкладки сайта">
-            <button class="tab-button" id="tab-services" role="tab" aria-selected="true" aria-controls="panel-services" type="button">Мои услуги</button>
-            <button class="tab-button" id="tab-process" role="tab" aria-selected="false" aria-controls="panel-process" type="button">Как я работаю</button>
-          </div>
+          <div class="cards-grid">
+            <article class="service-card">
+              <span>01</span>
+              <h3>Создание сайтов</h3>
+              <p>Дизайн структуры, адаптивная вёрстка, подключение форм и базовых интерактивных блоков. Подходит для портфолио, проекта, мероприятия или личной услуги.</p>
+            </article>
 
-          <div class="tab-panel is-active" id="panel-services" role="tabpanel" aria-labelledby="tab-services">
-            <div class="cards-grid">
-              <article class="service-card">
-                <span>01</span>
-                <h3>Создание сайтов</h3>
-                <p>Дизайн структуры, адаптивная вёрстка, подключение форм и базовых интерактивных блоков. Подходит для портфолио, проекта, мероприятия или личной услуги.</p>
-              </article>
+            <article class="service-card">
+              <span>02</span>
+              <h3>Telegram-боты</h3>
+              <p>Проектирование логики, подключение API, сценарии команд и кнопок, базовая админка или панель управления под типовые задачи.</p>
+            </article>
 
-              <article class="service-card">
-                <span>02</span>
-                <h3>Telegram-боты</h3>
-                <p>Проектирование логики, подключение API, сценарии команд и кнопок, базовая админка или панель управления под типовые задачи.</p>
-              </article>
+            <article class="service-card">
+              <span>03</span>
+              <h3>VK-боты</h3>
+              <p>Настройка ответов и меню, интеграция с внешними сервисами, сбор заявок, автоответы и логика взаимодействия для групп и учебных проектов.</p>
+            </article>
 
-              <article class="service-card">
-                <span>03</span>
-                <h3>VK-боты</h3>
-                <p>Настройка ответов и меню, интеграция с внешними сервисами, сбор заявок, автоответы и логика взаимодействия для групп и учебных проектов.</p>
-              </article>
+            <article class="service-card">
+              <span>04</span>
+              <h3>Игры</h3>
+              <p>Небольшие 2D-игры или учебные игровые проекты: механики, интерфейс, базовая логика уровней, экран результатов и полировка презентации.</p>
+            </article>
 
-              <article class="service-card">
-                <span>04</span>
-                <h3>Игры</h3>
-                <p>Небольшие 2D-игры или учебные игровые проекты: механики, интерфейс, базовая логика уровней, экран результатов и полировка презентации.</p>
-              </article>
+            <article class="service-card">
+              <span>05</span>
+              <h3>Приложения</h3>
+              <p>Прототипы и мини-приложения для учёбы или личного использования: интерфейсы, формы, навигация, работа с данными и базовая авторизация.</p>
+            </article>
 
-              <article class="service-card">
-                <span>05</span>
-                <h3>Приложения</h3>
-                <p>Прототипы и мини-приложения для учёбы или личного использования: интерфейсы, формы, навигация, работа с данными и базовая авторизация.</p>
-              </article>
-            </div>
-          </div>
-
-          <div class="tab-panel" id="panel-process" role="tabpanel" aria-labelledby="tab-process">
-            <div class="steps-grid">
-              <article class="step-card">
-                <div class="step-number">1</div>
-                <h3>Заявка и вводная</h3>
-                <p>Ты пишешь, что нужно сделать, какие сроки и какой результат должен быть в итоге.</p>
-              </article>
-
-              <article class="step-card">
-                <div class="step-number">2</div>
-                <h3>Обсуждение ТЗ</h3>
-                <p>Уточняем детали, примеры, функции и сразу фиксируем понятный объём работ.</p>
-              </article>
-
-              <article class="step-card">
-                <div class="step-number">3</div>
-                <h3>Прототип или схема</h3>
-                <p>Показываю структуру экранов, логику бота или каркас проекта до основной разработки.</p>
-              </article>
-
-              <article class="step-card">
-                <div class="step-number">4</div>
-                <h3>Разработка</h3>
-                <p>Собираю проект, подключаю нужные функции, делаю адаптив и привожу всё в аккуратный вид.</p>
-              </article>
-
-              <article class="step-card">
-                <div class="step-number">5</div>
-                <h3>Тестирование и правки</h3>
-                <p>Проверяю основные сценарии, исправляю мелочи и довожу работу до стабильного состояния.</p>
-              </article>
-
-              <article class="step-card">
-                <div class="step-number">6</div>
-                <h3>Сдача и поддержка</h3>
-                <p>Передаю исходники, доступы и инструкции. После сдачи остаюсь на связи ещё 7 дней по базовым вопросам.</p>
-              </article>
-            </div>
+            <article class="service-card">
+              <span>06</span>
+              <h3>Презентации и доклады</h3>
+              <p>Структура, дизайн слайдов и текст доклада для защиты проекта: аккуратные шаблоны, логичная подача и тезисы под выступление.</p>
+            </article>
           </div>
         </section>
 
-        <section id="why-me" class="reasons">
+        <section id="process" class="panel-shell section-block">
           <div class="section-head">
             <div>
+              <div class="eyebrow section-eyebrow">02 • Процесс</div>
+              <h2>Как я работаю</h2>
+            </div>
+            <p>6 понятных этапов без лишней формальности: от заявки до сдачи и 7 дней поддержки после.</p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-number">1</div>
+              <h3>Заявка и вводная</h3>
+              <p>Ты пишешь, что нужно сделать, какие сроки и какой результат должен быть в итоге.</p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">2</div>
+              <h3>Обсуждение ТЗ</h3>
+              <p>Уточняем детали, примеры, функции и сразу фиксируем понятный объём работ.</p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">3</div>
+              <h3>Прототип или схема</h3>
+              <p>Показываю структуру экранов, логику бота или каркас проекта до основной разработки.</p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">4</div>
+              <h3>Разработка</h3>
+              <p>Собираю проект, подключаю нужные функции, делаю адаптив и привожу всё в аккуратный вид.</p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">5</div>
+              <h3>Тестирование и правки</h3>
+              <p>Проверяю основные сценарии, исправляю мелочи и довожу работу до стабильного состояния.</p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">6</div>
+              <h3>Сдача и поддержка</h3>
+              <p>Передаю исходники, доступы и инструкции. После сдачи остаюсь на связи ещё 7 дней по базовым вопросам.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="why-me" class="reasons section-block">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow section-eyebrow">03 • Обо мне</div>
               <h2>Почему стоит выбрать меня</h2>
             </div>
             <p>Работаю в формате, который удобен студентам: без лишней формальности, но с понятным результатом и нормальной коммуникацией.</p>
@@ -190,74 +186,59 @@
           </div>
         </section>
 
-        <section class="footer-note" aria-label="Финальный блок">
-          <p><strong>Формат работы:</strong> спокойно обсуждаем задачу, фиксируем объём, делаем проект и сдаём без лишнего хаоса.</p>
-          <a class="button button-primary" href="#tabs-section">Открыть вкладки</a>
+        <section id="contact" class="footer-note section-block" aria-label="Финальный блок и контакты">
+          <div>
+            <div class="eyebrow section-eyebrow" style="margin-bottom:12px;">04 • Давай обсудим</div>
+            <h2 style="margin:0 0 10px;letter-spacing:-0.03em;">Готов начать твой проект</h2>
+            <p style="margin:0;color:var(--muted);line-height:1.6;max-width:64ch;">
+              <strong>Формат работы:</strong> спокойно обсуждаем задачу, фиксируем объём,
+              делаем проект и сдаём без лишнего хаоса. Для связи пиши в личные сообщения Telegram:
+              <strong>@Ramb1li</strong>
+            </p>
+          </div>
+          <div class="hero-actions" style="margin:0;">
+            <a class="button button-primary" href="https://t.me/Ramb1li" target="_blank" rel="noopener">Написать в Telegram</a>
+            <a class="button button-secondary" href="#services">Посмотреть услуги</a>
+          </div>
         </section>
+
       </main>
     </div>
   </div>
 
   <script>
-    const startButton = document.getElementById('start-button');
-    const mainMenu = document.getElementById('main-menu');
-    const tabButtons = document.querySelectorAll('[role="tab"]');
-    const tabPanels = document.querySelectorAll('[role="tabpanel"]');
+    const links = document.querySelectorAll('.side-nav-link');
+    const sections = ['services', 'process', 'why-me', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
 
-    function revealMainMenu() {
-      if (mainMenu.classList.contains('is-visible')) {
-        mainMenu.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-
-      mainMenu.classList.add('is-visible');
-      mainMenu.setAttribute('aria-hidden', 'false');
-
-      requestAnimationFrame(() => {
-        mainMenu.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function setActiveLink(id) {
+      links.forEach((l) => {
+        const match = l.getAttribute('href') === `#${id}`;
+        l.classList.toggle('is-active', match);
       });
     }
 
-    function activateTab(button) {
-      const targetId = button.getAttribute('aria-controls');
-
-      tabButtons.forEach((tab) => {
-        const isSelected = tab === button;
-        tab.setAttribute('aria-selected', String(isSelected));
-        tab.tabIndex = isSelected ? 0 : -1;
-      });
-
-      tabPanels.forEach((panel) => {
-        panel.classList.toggle('is-active', panel.id === targetId);
-      });
-    }
-
-    startButton.addEventListener('click', revealMainMenu);
-
-    tabButtons.forEach((button, index) => {
-      button.tabIndex = index === 0 ? 0 : -1;
-
-      button.addEventListener('click', () => activateTab(button));
-
-      button.addEventListener('keydown', (event) => {
-        const currentIndex = Array.from(tabButtons).indexOf(button);
-        let nextIndex = currentIndex;
-
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-          nextIndex = (currentIndex + 1) % tabButtons.length;
-        }
-
-        if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-          nextIndex = (currentIndex - 1 + tabButtons.length) % tabButtons.length;
-        }
-
-        if (nextIndex !== currentIndex) {
-          event.preventDefault();
-          tabButtons[nextIndex].focus();
-          activateTab(tabButtons[nextIndex]);
+    links.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          setActiveLink(href.slice(1));
         }
       });
     });
+
+    if ('IntersectionObserver' in window && sections.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries
+            .filter((entry) => entry.isIntersecting)
+            .forEach((entry) => setActiveLink(entry.target.id));
+        },
+        { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+      );
+      sections.forEach((s) => observer.observe(s));
+    }
   </script>
 </body>
 </html>
