@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf5ef">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Счастливые 7 месяцев нашей истории. Маленький подарок для самой прекрасной Насти.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="7 месяцев вместе — для Насти">
+  <meta property="og:description" content="Маленький сайт-подарок в честь наших счастливых 7 месяцев.">
+
+  <title>7 месяцев вместе — для Насти</title>
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <!-- Шрифты Google Fonts: Cormorant Garamond (заголовки), Manrope (текст), Caveat (рукописные акценты) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Класс js включает анимации появления. Без JavaScript весь контент остаётся видимым. -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- SVG-спрайт с иконками -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20.4C9.6 18.6 3.8 14.4 3.8 9.4A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 8.2 1.8c0 5-5.8 9.2-8.2 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-heart-solid" viewBox="0 0 24 24">
+      <path d="M12 20.4C9.6 18.6 3.8 14.4 3.8 9.4A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 8.2 1.8c0 5-5.8 9.2-8.2 11Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 4.5v14.2m0 0-5.6-5.6M12 18.7l5.6-5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="M12 19.5V5.3m0 0L6.4 10.9M12 5.3l5.6 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path d="M12 2.5c.7 5.4 2.1 6.8 7.5 7.5-5.4.7-6.8 2.1-7.5 7.5-.7-5.4-2.1-6.8-7.5-7.5 5.4-.7 6.8-2.1 7.5-7.5Z" fill="currentColor"/>
+      <path d="M19 15.5c.3 2.2.8 2.7 3 3-2.2.3-2.7.8-3 3-.3-2.2-.8-2.7-3-3 2.2-.3 2.7-.8 3-3Z" fill="currentColor" opacity=".7"/>
+    </symbol>
+  </svg>
+
+  <!-- Тонкая полоса прогресса прокрутки -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- Слой с парящими сердечками и лепестками (наполняется в js/main.js) -->
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <!-- Холст для конфетти (управляется из js/main.js) -->
+  <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Верхняя панель: логотип-монограмма и кнопка музыки -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top" aria-label="Наша история — наверх">
+      <span class="brand__mark" aria-hidden="true">7</span>
+      <span class="brand__text">наша история</span>
+    </a>
+
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Включить музыку">
+      <span class="music-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="music-toggle__label music-toggle__label--full">Включить музыку</span>
+      <span class="music-toggle__label music-toggle__label--short">Музыка</span>
+    </button>
+  </header>
+
+  <!--
+    ФОНОВАЯ МУЗЫКА:
+    Положи свой трек в папку assets/audio/ и назови его our-song.mp3.
+    Если хочешь другое имя или формат — поменяй значение src ниже.
+  -->
+  <audio id="bgMusic" src="assets/audio/our-song.mp3" loop preload="none"></audio>
+
+  <!-- Всплывающее уведомление -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <main id="main">
+
+    <!-- ============================================================
+         ГЛАВНЫЙ ЭКРАН
+         ============================================================ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <span class="hero__numeral" aria-hidden="true">7</span>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow reveal">16 мая 2026 — наша точка отсчёта</p>
+
+          <h1 class="hero__title reveal" id="hero-title" style="--delay: 80ms">
+            <span class="hero__title-line">Счастливые</span>
+            <em>7 месяцев</em>
+            <span class="hero__title-line">нашей истории</span>
+          </h1>
+
+          <p class="hero__for reveal" style="--delay: 160ms">Для самой прекрасной <em>Насти</em></p>
+
+          <p class="hero__lead reveal" style="--delay: 240ms">
+            Семь месяцев назад в моей жизни появилась ты — и каждый день стал теплее, светлее и немного волшебнее. Этот маленький сайт — для тебя.
+          </p>
+
+          <div class="hero__actions reveal" style="--delay: 320ms">
+            <a class="btn btn--primary" href="#history">
+              <span>Открыть подарок</span>
+              <svg class="icon btn__icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+            </a>
+            <span class="hero__hint" aria-hidden="true">это только начало…</span>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal" style="--delay: 180ms">
+          <!-- Главное фото. Замени файл с тем же именем в assets/images/, чтобы обновить кадр -->
+          <figure class="hero-photo hero-photo--main">
+            <span class="tape tape--rose" aria-hidden="true"></span>
+            <div class="hero-photo__card">
+              <div class="hero-photo__img">
+                <img src="assets/images/photo_2026-07-29_14-35-28.jpg" width="960" height="1280" alt="Настя и я смотрим друг на друга и улыбаемся" fetchpriority="high">
+              </div>
+              <figcaption>моя любимая</figcaption>
+            </div>
+          </figure>
+
+          <!-- Маленькое фото на переднем плане -->
+          <figure class="hero-photo hero-photo--small">
+            <span class="tape tape--gold" aria-hidden="true"></span>
+            <div class="hero-photo__card">
+              <div class="hero-photo__img">
+                <img src="assets/images/photo_2026-12-13_00-00-58.jpg" width="960" height="1280" alt="Наш близкий кадр вдвоём" loading="lazy">
+              </div>
+              <figcaption>7 месяцев тепла</figcaption>
+            </div>
+          </figure>
+
+          <!-- Вращающаяся круглая печать -->
+          <div class="hero__stamp" aria-hidden="true">
+            <svg viewBox="0 0 140 140" role="presentation" focusable="false">
+              <defs>
+                <path id="stampCircle" d="M70,70 m-51,0 a51,51 0 1,1 102,0 a51,51 0 1,1 -102,0"></path>
+              </defs>
+              <g class="hero__stamp-rotor">
+                <circle cx="70" cy="70" r="67" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"></circle>
+                <circle cx="70" cy="70" r="39" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"></circle>
+                <text class="hero__stamp-text">
+                  <textPath href="#stampCircle" startOffset="0">семь месяцев любви • вместе навсегда •</textPath>
+                </text>
+              </g>
+              <use href="#i-heart-solid" x="58" y="58" width="24" height="24"></use>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Живой счётчик времени вместе (логика — в js/timer.js) -->
+      <div class="container">
+        <div class="timer-card reveal" id="timer" data-timer style="--delay: 360ms">
+          <div class="timer-card__head">
+            <div>
+              <p class="timer-card__eyebrow"><span class="live-dot" aria-hidden="true"></span> Мы вместе уже</p>
+              <p class="timer-card__sub">Каждая секунда — наша</p>
+            </div>
+            <span class="timer-card__badge">
+              <svg class="icon" aria-hidden="true"><use href="#i-heart-solid"></use></svg>
+              7 месяцев
+            </span>
+          </div>
+
+          <div class="timer" role="timer" aria-label="Время, которое мы вместе">
+            <div class="timer__unit">
+              <span class="timer__value" data-unit="months">7</span>
+              <span class="timer__label" data-label="months">месяцев</span>
+            </div>
+            <div class="timer__unit">
+              <span class="timer__value" data-unit="days">00</span>
+              <span class="timer__label" data-label="days">дней</span>
+            </div>
+            <div class="timer__unit">
+              <span class="timer__value" data-unit="hours">00</span>
+              <span class="timer__label" data-label="hours">часов</span>
+            </div>
+            <div class="timer__unit">
+              <span class="timer__value" data-unit="minutes">00</span>
+              <span class="timer__label" data-label="minutes">минут</span>
+            </div>
+            <div class="timer__unit">
+              <span class="timer__value timer__value--seconds" data-unit="seconds">00</span>
+              <span class="timer__label" data-label="seconds">секунд</span>
+            </div>
+          </div>
+
+          <div class="timer-card__foot">
+            <span>С 16 мая 2026 года</span>
+            <span class="timer-card__total"><strong id="totalDays">213</strong> <span id="totalDaysLabel">дней</span> нашей истории</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         НАША ИСТОРИЯ (ТАЙМЛАЙН)
+         ============================================================ -->
+    <section class="story section" id="history" aria-labelledby="story-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Наша история</p>
+          <h2 class="section-title" id="story-title">Всё началось <em>с простого сообщения</em></h2>
+          <p class="section-lead">
+            Четыре кадра из нашей истории — и ни одного случайного. Каждый из них я бы с радостью пережил с тобой снова.
+          </p>
+        </header>
+
+        <div class="timeline">
+          <div class="timeline__line" aria-hidden="true"></div>
+
+          <!-- Момент 1 -->
+          <article class="timeline__item timeline__item--left reveal">
+            <div class="timeline__dot" aria-hidden="true"><svg class="icon"><use href="#i-heart-solid"></use></svg></div>
+            <div class="timeline__card">
+              <figure class="timeline__photo">
+                <img src="assets/images/photo_2026-05-22_22-43-02.jpg" width="960" height="1280" alt="Наше знакомство: мы рядом, прижавшись друг к другу" loading="lazy" style="object-position: 50% 24%">
+                <figcaption class="timeline__date">20 марта</figcaption>
+                <span class="tape" aria-hidden="true"></span>
+              </figure>
+              <div class="timeline__body">
+                <span class="timeline__num" aria-hidden="true">01 <small>/ 04</small></span>
+                <h3 class="timeline__title">Наше знакомство</h3>
+                <p class="timeline__text">
+                  Написал тебе первым с предложением познакомиться — и до сих пор считаю это лучшим сообщением в своей жизни. Кто бы мог подумать, что одно «привет» подарит мне тебя.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Момент 2 -->
+          <article class="timeline__item timeline__item--right reveal">
+            <div class="timeline__dot" aria-hidden="true"><svg class="icon"><use href="#i-heart-solid"></use></svg></div>
+            <div class="timeline__card">
+              <figure class="timeline__photo">
+                <img src="assets/images/photo_2026-07-05_17-00-56.jpg" width="960" height="1280" alt="Наш первый поцелуй: тёплый кадр, где мы лежим рядом" loading="lazy" style="object-position: 50% 48%">
+                <figcaption class="timeline__date">01.06</figcaption>
+                <span class="tape" aria-hidden="true"></span>
+              </figure>
+              <div class="timeline__body">
+                <span class="timeline__num" aria-hidden="true">02 <small>/ 04</small></span>
+                <h3 class="timeline__title">Первый поцелуй</h3>
+                <p class="timeline__text">
+                  Поцеловал тебя неожиданно — и мир на секунду замер. Кажется, именно тогда я окончательно понял, что пропал. И ни капли не жалею.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Момент 3 -->
+          <article class="timeline__item timeline__item--left reveal">
+            <div class="timeline__dot" aria-hidden="true"><svg class="icon"><use href="#i-heart-solid"></use></svg></div>
+            <div class="timeline__card">
+              <figure class="timeline__photo">
+                <img src="assets/images/photo_2026-07-29_14-35-28.jpg" width="960" height="1280" alt="Один из наших любимых моментов на прогулке" loading="lazy" style="object-position: 50% 42%">
+                <figcaption class="timeline__date">каждая прогулка</figcaption>
+                <span class="tape" aria-hidden="true"></span>
+              </figure>
+              <div class="timeline__body">
+                <span class="timeline__num" aria-hidden="true">03 <small>/ 04</small></span>
+                <h3 class="timeline__title">Каждая прогулка</h3>
+                <p class="timeline__text">
+                  За всё время общения мы исходили столько дорог, что теперь каждая улица будто хранит кусочек нас. С тобой даже «просто пройтись» — уже маленькое счастье.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Момент 4 -->
+          <article class="timeline__item timeline__item--right reveal">
+            <div class="timeline__dot" aria-hidden="true"><svg class="icon"><use href="#i-heart-solid"></use></svg></div>
+            <div class="timeline__card">
+              <figure class="timeline__photo">
+                <img src="assets/images/photo_2026-12-13_00-00-58.jpg" width="960" height="1280" alt="Наш сегодняшний день: близкий и родной кадр вдвоём" loading="lazy" style="object-position: 50% 50%">
+                <figcaption class="timeline__date">сегодня</figcaption>
+                <span class="tape" aria-hidden="true"></span>
+              </figure>
+              <div class="timeline__body">
+                <span class="timeline__num" aria-hidden="true">04 <small>/ 04</small></span>
+                <h3 class="timeline__title">7 месяцев бесконечного счастья</h3>
+                <p class="timeline__text">
+                  Семь месяцев — и я всё ещё жду каждой встречи, как в первый раз. Спасибо, что выбрала меня. Дальше будет только интереснее — обещаю.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7 ПРИЧИН, ПОЧЕМУ Я ТЕБЯ ЛЮБЛЮ (FLIP-КАРТОЧКИ)
+         ============================================================ -->
+    <section class="reasons section" id="reasons" aria-labelledby="reasons-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Только для тебя</p>
+          <h2 class="section-title" id="reasons-title">7 причин, <em>почему я тебя люблю</em></h2>
+          <p class="section-lead">
+            Нажми на карточку — и она перевернётся. Внутри спрятано семь честных признаний, которые я хочу сказать тебе вслух.
+          </p>
+        </header>
+
+        <div class="reasons__grid">
+
+          <!-- Причина 1 -->
+          <div class="reveal" style="--delay: 0ms">
+            <button class="flip-card" type="button" aria-expanded="false">
+              <span class="flip-card__inner">
+                <span class="flip-card__face flip-card__face--front" aria-hidden="false">
+                  <span class="flip-card__corner">причина</span>
+                  <span class="flip-card__num">1</span>
+                  <span class="flip-card__ornament" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></span>
+                  <span class="flip-card__hint">нажми, чтобы открыть</span>
+                </span>
+                <span class="flip-card__face flip-card__face--back" aria-hidden="true">
+                  <span class="flip-card__kicker">причина № 1</span>
+                  <span class="flip-card__reason-title">За твою улыбку</span>
+                  <span class="flip-card__reason-text">Она способна мгновенно сделать любой мой день лучше, даже если до этого всё шло не по плану.</span>
+                  <span class="flip-card__back-heart" aria-hidden="true"><svg class="icon"><use href="#i-heart-solid"></use></svg></span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Причина 2 -->
+          <div class="reveal" style="--delay: 70ms">
+            <button class="flip-card" type="button" aria-expanded="false">
+              <span class="flip-card__inner">
+                <span class="flip-card__face flip-card__face--front" aria-hidden="false">
+                  <span class="flip-card__corner">причина</span>
+                  <span class="flip-card__num">2</span>
+                  <span class="flip-card__ornament" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></span>
+                  <span class="flip-card__hint">нажми, чтобы открыть</span>
+                </span>
+                <span class="flip-card__face flip-card__face--back" aria-hidden="true">
+                  <span class="flip-card__kicker">причина № 2</span>
+                  <span class="flip-card__reason-title">За чувство спокойствия рядом с тобой</span>
+                  <span class="flip-card__reason-text">В твоих объятиях исчезают все тревоги, усталость и суета.</span>
+                  <span class="flip-card__back-heart" aria-hidden="true"><svg class="icon"><use href="#i-heart-solid"></use></svg></span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Причина 3 -->
+          <div class="reveal" style="--delay: 140ms">
+            <button class="flip-card" type="button" aria-expanded="false">
+              <span class="flip-card__inner">
+                <span class="flip-card__face flip-card__face--front" aria-hidden="false">
+                  <span class="flip-card__corner">причина</span>
+                  <span class="flip-card__num">3</span>
+                  <span class="flip-card__ornament" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></span>
+                  <span class="flip-card__hint">нажми, чтобы открыть</span>
+                </span>
+                <span class="flip-card__face flip-card__face--back" aria-hidden="true">
+                  <span class="flip-card__kicker">причина № 3</span>
+                  <span class="flip-card__reason-title">За то, как ты смотришь на меня</span>
+                  <span class="flip-card__reason-text">В твоём взгляде столько тепла и веры в меня, что хочется сворачивать горы.</span>
+                  <span class="flip-card__back-heart" aria-hidden="true"><svg class="icon"><use href="#i-heart-solid"></use></svg></span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Причина 4 -->
+          <div class="reveal" style="--delay: 210ms">
+            <button class="flip-card" type="button" aria-expanded="false">
+              <span class="flip-card__inner">
+                <span class="flip-card__face flip-card__face--front" aria-hidden="false">
+                  <span class="flip-card__corner">причина</span>
+                  <span class="flip-card__num">4</span>
+                  <span class="flip-card__ornament" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></span>
+                  <span class="flip-card__hint">нажми, чтобы открыть</span>
+                </span>
+                <span class="flip-card__face flip-card__face--back" aria-hidden="true">
+                  <span class="flip-card__kicker">причина № 4</span>
+                  <span class="flip-card__reason-title">За твою искренность и нежность</span>
+                  <span class="flip-card__reason-text">С тобой не нужно притворяться или подбирать слова — можно просто быть собой.</span>
+                  <span class="flip-card__back-heart" aria-hidden="true"><svg class="icon"><use href="#i-heart-solid"></use></svg></span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Причина 5 -->
+          <div class="reveal" style="--delay: 70ms">
+            <button class="flip-card" type="button" aria-expanded="false">
+              <span class="flip-card__inner">
+                <span class="flip-card__face flip-card__face--front" aria-hidden="false">
+                  <span class="flip-card__corner">причина</span>
+                  <span class="flip-card__num">5</span>
+                  <span class="flip-card__ornament" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></span>
+                  <span class="flip-card__hint">нажми, чтобы открыть</span>
+                </span>
+                <span class="flip-card__face flip-card__face--back" aria-hidden="true">
+                  <span class="flip-card__kicker">причина № 5</span>
+                  <span class="flip-card__reason-title">За наши общие моменты и смех</span>
+                  <span class="flip-card__reason-text">Даже самые обычные дела превращаются в особенные воспоминания, когда мы делаем их вместе.</span>
+                  <span class="flip-card__back-heart" aria-hidden="true"><svg class="icon"><use href="#i-heart-solid"></use></svg></span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Причина 6 -->
+          <div class="reveal" style="--delay: 140ms">
+            <button class="flip-card" type="button" aria-expanded="false">
+              <span class="flip-card__inner">
+                <span class="flip-card__face flip-card__face--front" aria-hidden="false">
+                  <span class="flip-card__corner">причина</span>
+                  <span class="flip-card__num">6</span>
+                  <span class="flip-card__ornament" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></span>
+                  <span class="flip-card__hint">нажми, чтобы открыть</span>
+                </span>
+                <span class="flip-card__face flip-card__face--back" aria-hidden="true">
+                  <span class="flip-card__kicker">причина № 6</span>
+                  <span class="flip-card__reason-title">За твою заботу</span>
+                  <span class="flip-card__reason-text">Ты замечаешь мелочи и умеешь поддержать именно в тот момент, когда это нужнее всего.</span>
+                  <span class="flip-card__back-heart" aria-hidden="true"><svg class="icon"><use href="#i-heart-solid"></use></svg></span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Причина 7 -->
+          <div class="reveal" style="--delay: 210ms">
+            <button class="flip-card" type="button" aria-expanded="false">
+              <span class="flip-card__inner">
+                <span class="flip-card__face flip-card__face--front" aria-hidden="false">
+                  <span class="flip-card__corner">причина</span>
+                  <span class="flip-card__num">7</span>
+                  <span class="flip-card__ornament" aria-hidden="true"><svg class="icon"><use href="#i-heart"></use></svg></span>
+                  <span class="flip-card__hint">нажми, чтобы открыть</span>
+                </span>
+                <span class="flip-card__face flip-card__face--back" aria-hidden="true">
+                  <span class="flip-card__kicker">причина № 7</span>
+                  <span class="flip-card__reason-title">За то, что ты делаешь меня счастливым</span>
+                  <span class="flip-card__reason-text">Просто своим присутствием в моей жизни каждый день.</span>
+                  <span class="flip-card__back-heart" aria-hidden="true"><svg class="icon"><use href="#i-heart-solid"></use></svg></span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ПИСЬМО
+         ============================================================ -->
+    <section class="letter section" id="letter" aria-labelledby="letter-title">
+      <div class="container">
+        <div class="letter__wrap reveal">
+          <div class="letter__seal" aria-hidden="true"><span>7</span></div>
+
+          <article class="letter__paper">
+            <header class="letter__head">
+              <p class="eyebrow">Письмо для тебя</p>
+              <h2 class="letter__title" id="letter-title">Настенька, <em>любимая</em></h2>
+              <div class="letter__ornament" aria-hidden="true">
+                <span></span>
+                <svg class="icon"><use href="#i-heart-solid"></use></svg>
+                <span></span>
+              </div>
+            </header>
+
+            <div class="letter__body">
+              <p>
+                Семь месяцев назад, 16 мая, мы стали «мы». Тогда я вряд ли до конца понимал, как сильно изменится моя жизнь. А теперь мне сложно представить день, в котором нет твоего голоса, твоего смеха и твоего тёплого «как ты?».
+              </p>
+              <p>
+                Спасибо тебе за каждую эмоцию, которую ты мне подарила. За то, что рядом с тобой можно быть настоящим — без масок и лишних слов. За тепло, которое ты отдаёшь просто так. За поддержку, которую я чувствую даже в самые непростые дни. И за то, как ты превращаешь обычную прогулку в воспоминание, которое хочется беречь.
+              </p>
+              <p>
+                Я правда счастлив быть рядом с тобой. Счастлив, что именно ты — мой человек. Счастлив видеть твою улыбку, слышать твой голос и иногда просто молчать вместе. Честно: я до сих пор иногда смотрю на тебя и думаю, как же мне повезло.
+              </p>
+              <p>
+                Пусть эти семь месяцев будут только началом. Впереди у нас ещё много рассветов, прогулок, глупых шуток, крепких объятий и самых разных «впервые». Обещаю беречь нас, слышать тебя и делать всё, чтобы рядом со мной ты чувствовала себя любимой.
+              </p>
+              <p>
+                С нашей маленькой датой, родная. Я тебя очень люблю.
+              </p>
+            </div>
+
+            <footer class="letter__sign">
+              <p class="letter__sign-text">Спасибо, что ты есть.</p>
+              <p class="letter__signature">Всегда твой <svg class="icon" aria-hidden="true"><use href="#i-heart-solid"></use></svg></p>
+            </footer>
+          </article>
+
+          <p class="letter__ps">P.S. Всё ещё улыбаюсь, когда вспоминаю то самое первое сообщение.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         СЮРПРИЗ: КУПОН НА ЛЮБОЕ ЖЕЛАНИЕ
+         ============================================================ -->
+    <section class="surprise section" id="surprise" aria-labelledby="surprise-title">
+      <div class="container surprise__inner">
+        <header class="section-head section-head--light reveal">
+          <p class="eyebrow">И ещё кое-что…</p>
+          <h2 class="section-title" id="surprise-title">Маленький сюрприз <em>напоследок</em></h2>
+          <p class="section-lead">
+            Его нельзя завернуть в бумагу, зато можно вручить вот так. Нажми на кнопку — и забирай.
+          </p>
+        </header>
+
+        <!-- Декоративный конверт с письмом -->
+        <div class="gift reveal" id="gift" aria-hidden="true">
+          <span class="gift__halo"></span>
+          <span class="gift__shadow"></span>
+          <div class="gift__env">
+            <span class="gift__back"></span>
+            <span class="gift__note">
+              <svg class="icon"><use href="#i-heart-solid"></use></svg>
+              <span>для тебя</span>
+            </span>
+            <span class="gift__front"></span>
+            <span class="gift__flap"></span>
+            <span class="gift__seal"><svg class="icon"><use href="#i-heart-solid"></use></svg></span>
+          </div>
+        </div>
+
+        <div class="surprise__action reveal" style="--delay: 100ms">
+          <button class="btn btn--light" id="surpriseBtn" type="button" aria-controls="couponWrap" aria-expanded="false">
+            <span id="surpriseBtnText">Нажми, чтобы получить сюрприз</span>
+            <svg class="icon btn__icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+          </button>
+        </div>
+
+        <!-- Купон появляется после нажатия на кнопку -->
+        <div class="coupon-wrap" id="couponWrap" hidden>
+          <div class="coupon" id="coupon" role="group" aria-label="Купон на любое желание для Насти">
+            <div class="coupon__main">
+              <div class="coupon__top">
+                <span>Подарочный купон</span>
+                <span class="coupon__number">№ 007</span>
+              </div>
+
+              <p class="coupon__eyebrow">Настя, это тебе</p>
+              <h3 class="coupon__title">Купон на <em>любое желание</em></h3>
+              <p class="coupon__text">
+                Этот купон даёт тебе право на одно любое желание — без вопросов, условий и срока годности. Просто покажи его мне, назови желание вслух — и считай, что оно уже исполняется.
+              </p>
+
+              <div class="coupon__meta">
+                <span>Действителен: <strong>всегда</strong></span>
+                <span>Выдан: <strong>в честь 7 месяцев</strong></span>
+              </div>
+            </div>
+
+            <div class="coupon__stub" aria-hidden="true">
+              <svg class="icon coupon__stub-heart"><use href="#i-heart-solid"></use></svg>
+              <span class="coupon__stub-num">7</span>
+              <span class="coupon__stub-text">на любое желание</span>
+              <span class="coupon__stub-small">месяцев любви</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       ПОДВАЛ
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="footer__mark" href="#top" aria-label="Вернуться наверх">7</a>
+      <p class="footer__script">сделано с любовью — только для Насти</p>
+      <p class="footer__meta">16 мая 2026 — и вся жизнь впереди</p>
+      <a class="footer__up" href="#top">
+        <span>Наверх</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Сначала таймер, затем интерактив -->
+  <script src="js/timer.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

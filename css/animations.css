@@ -1,0 +1,253 @@
+/* ==========================================================================
+   НАСТЯ • 7 МЕСЯЦЕВ ВМЕСТЕ
+   css/animations.css — keyframes, появление блоков, переворот карточек,
+   парящие лепестки, свечение и мелкие «живые» детали.
+   ========================================================================== */
+
+/* ---------- 1. Плавное появление при прокрутке ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition:
+    opacity 0.9s var(--ease-out) var(--delay, 0ms),
+    transform 0.95s var(--ease-out) var(--delay, 0ms);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.js .hero__visual.reveal {
+  transform: translate3d(0, 26px, 0) scale(0.965);
+}
+
+.js .hero__visual.reveal.is-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Карточки таймлайна выезжают со своей стороны */
+.js .timeline__item--left.reveal {
+  transform: translate3d(-40px, 22px, 0);
+}
+
+.js .timeline__item--right.reveal {
+  transform: translate3d(40px, 22px, 0);
+}
+
+.js .timeline__item.reveal.is-visible {
+  transform: translate3d(0, 0, 0);
+}
+
+/* ---------- 2. Переворот карточек «7 причин» ---------- */
+.flip-card__inner {
+  transition: transform 0.85s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.flip-card.is-flipped .flip-card__inner {
+  transform: rotateY(180deg);
+}
+
+/* На обратной стороне лёгкое «дыхание» контента после переворота */
+.flip-card.is-flipped .flip-card__face--back > * {
+  animation: reasonAppear 0.65s var(--ease-out) 0.24s both;
+}
+
+.flip-card.is-flipped .flip-card__reason-text {
+  animation-delay: 0.32s;
+}
+
+.flip-card.is-flipped .flip-card__back-heart {
+  animation: heartAppear 0.8s var(--ease-out) 0.36s both;
+}
+
+/* ---------- 3. Фотографии в главном экране ---------- */
+.hero-photo--main .hero-photo__card {
+  animation: photoFloatA 8s ease-in-out infinite;
+}
+
+.hero-photo--small .hero-photo__card {
+  animation: photoFloatB 9.5s ease-in-out -2.5s infinite;
+}
+
+/* ---------- 4. Печать, таймер, конверт ---------- */
+.hero__stamp-rotor {
+  animation: spinSlow 34s linear infinite;
+}
+
+.live-dot {
+  animation: livePulse 2.1s ease-out infinite;
+}
+
+.letter__seal {
+  animation: sealSway 6.5s ease-in-out infinite;
+}
+
+.gift__env {
+  animation: giftWobble 5.2s ease-in-out infinite;
+}
+
+.gift__halo {
+  animation: giftGlow 4.6s ease-in-out infinite;
+}
+
+.gift.is-open .gift__env {
+  animation: none;
+  transform: translateX(-50%);
+}
+
+/* ---------- 5. Появление купона ---------- */
+.coupon-wrap.is-revealed {
+  animation: couponReveal 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---------- 6. Парящие сердечки и лепестки ---------- */
+.petal {
+  animation: petalFall var(--duration, 24s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* ---------- 7. Keyframes ---------- */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes photoFloatA {
+  0%, 100% { transform: rotate(3.2deg) translateY(0); }
+  50% { transform: rotate(3.7deg) translateY(-10px); }
+}
+
+@keyframes photoFloatB {
+  0%, 100% { transform: rotate(-6.5deg) translateY(0); }
+  50% { transform: rotate(-5.7deg) translateY(-8px); }
+}
+
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(182, 107, 119, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(182, 107, 119, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(182, 107, 119, 0); }
+}
+
+@keyframes sealSway {
+  0%, 100% { transform: translateX(-50%) rotate(-6deg); }
+  50% { transform: translateX(-50%) rotate(-2deg) translateY(-3px); }
+}
+
+@keyframes equalize {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--opacity, 0.3);
+  }
+  48% {
+    transform: translate3d(var(--drift, 50px), 44vh, 0) rotate(160deg);
+    opacity: var(--opacity, 0.3);
+  }
+  80% {
+    opacity: var(--opacity, 0.3);
+  }
+  100% {
+    transform: translate3d(var(--drift-end, -30px), 112vh, 0) rotate(350deg);
+    opacity: 0;
+  }
+}
+
+@keyframes giftWobble {
+  0%, 100% { transform: translateX(-50%) rotate(-1.6deg) translateY(0); }
+  50% { transform: translateX(-50%) rotate(1.6deg) translateY(-5px); }
+}
+
+@keyframes giftGlow {
+  0%, 100% { opacity: 0.68; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes couponReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(48px) rotate(3deg) scale(0.88);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(-7px) rotate(-1.9deg) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(-1deg) scale(1);
+  }
+}
+
+@keyframes reasonAppear {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heartAppear {
+  0% { opacity: 0; transform: rotate(-12deg) scale(0.6); }
+  100% { opacity: 1; transform: rotate(-12deg) scale(1); }
+}
+
+/* ---------- 8. Мобильные корректировки движения ---------- */
+@media (max-width: 760px) {
+  .js .timeline__item--left.reveal,
+  .js .timeline__item--right.reveal {
+    transform: translate3d(24px, 22px, 0);
+  }
+
+  .js .timeline__item.reveal.is-visible {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-photo--main .hero-photo__card {
+    animation-duration: 9s;
+  }
+
+  .petal {
+    opacity: 0;
+  }
+}
+
+/* ---------- 9. Если пользователь просит меньше движения ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .js .reveal.is-visible,
+  .js .hero__visual.reveal,
+  .js .hero__visual.reveal.is-visible,
+  .js .timeline__item--left.reveal,
+  .js .timeline__item--right.reveal,
+  .js .timeline__item.reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .petal {
+    display: none !important;
+  }
+
+  .hero-photo--main .hero-photo__card,
+  .hero-photo--small .hero-photo__card,
+  .hero__stamp-rotor,
+  .live-dot,
+  .letter__seal,
+  .gift__env,
+  .gift__halo,
+  .coupon-wrap.is-revealed,
+  .flip-card.is-flipped .flip-card__face--back > * {
+    animation: none !important;
+  }
+
+  .flip-card__inner {
+    transition: none !important;
+  }
+}
